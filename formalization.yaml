@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hereditary Finite Basability of the Pseudovariety of Monoids Defined by x h x y t y = x h y x t y and x h y t x y = x h y t y x (MathOverflow 183044)"
+  description: >-
+    Self-contained Lean 4 affirmative resolution of MathOverflow question 183044
+    (posed by E W H Lee on October 9, 2014), together with the companion 25-page
+    AMS LaTeX paper in paper/mathoverflow_183044.tex. Proves from first
+    principles Higman's subword well-quasi-ordering lemma, Reiterman's theorem
+    for finite monoids, principality of closed subgroups of the profinite
+    integers Z-hat, the classification of unary implicit operations as
+    N u (omega + Z-hat), a canonical profinite block normal form modulo
+    x h x y t y = x h y x t y and x h y t x y = x h y t y x, unconditional
+    Z-hat-collapse and finite WQO bases for Type (2_ps) pseudoidentities,
+    three-step principal-ideal Z-hat-elimination and Cohen-Higman subword WQO
+    bases for Type (1_ps) pseudoidentities, and the explicit canonical finite
+    basis theorem showing that every subpseudovariety of V_fin is finitely based
+    (both in Type 0 and universe-polymorphically in Type u). Further establishes
+    pure omega-hereditary finite basability of V_fin cap Ap, an exact necessary
+    and sufficient criterion for omega-finite basability in
+    {1, *, (.)^omega, (.)^(omega-1)} via Z-generatedness of the period and
+    central-shift ideals, unbounded variable arity, strict non-equationality at
+    two levels, and the exact lattice cardinalities 2^(aleph_0) for V_fin and
+    aleph_0 for V_fin cap Ap.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.GR", "math.RA"]
+  msc2020: ["20M07", "08B05", "08B15", "06A07"]
+
+sources:
+  - title: "Hereditary Finite Basability of the Pseudovariety of Monoids Defined by x h x y t y = x h y x t y and x h y t x y = x h y t y x"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_183044.tex"
+    relationship: "other"
+    note: "Original affirmative resolution of MathOverflow question 183044, explicit canonical finite-basis classification for all subpseudovarieties of V_fin, pure omega and binary omega finite-basis theorems, and sharpness results on variable arity, non-equationality, and subpseudovariety lattice cardinalities; formalized in Mathoverflow183044.lean with AMS paper paper/mathoverflow_183044.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Pseudovarieties of monoids"
+    authors:
+      - "E W H Lee"
+    type: "website"
+    location: "https://mathoverflow.net/questions/183044"
+    relationship: "background"
+    note: "Source MathOverflow question 183044 (asked October 9, 2014), asking whether every subpseudovariety of the pseudovariety of finite monoids defined by x h x y t y = x h y x t y and x h y t x y = x h y t y x is finitely based, together with Benjamin Steinberg's comment on uniform bounds on basis variable count."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete self-contained proof in Mathoverflow183044 of all sixteen exported
+    theorems, including Higman's subword lemma, Reiterman's theorem, principal
+    period and central-shift ideals in Z-hat, classification of unary implicit
+    operations, finite Type (2_omega) and Type (1_Z) WQO bases, explicit
+    canonical finite pseudoidentity bases and hereditary finite basability of
+    V_fin in both Type 0 and arbitrary universes Type u, pure omega-hereditary
+    finite basability of V_fin cap Ap, exact characterization of omega-finitely
+    based subpseudovarieties, unbounded basis arity, dual non-equationality, and
+    exact subpseudovariety lattice cardinalities 2^(aleph_0) and aleph_0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 183044 (October 9, 2014); formalized directly over minimal Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the profinite normal-form, ideal-elimination, WQO, omega-basis, and sharpness proofs, formalized Mathoverflow183044.lean, and prepared paper/mathoverflow_183044.tex."
+
+fidelity:
+  divergences: >-
+    None. MonoidPseudovariety encodes nonempty classes of finite monoids
+    (containing Unit) closed under injective homomorphisms (submonoids and
+    isomorphisms), surjective homomorphisms (homomorphic images), and binary
+    direct products; ImplicitOp n encodes all homomorphism-natural n-ary
+    operations on finite monoids, verified via Reiterman's theorem
+    (reiterman_iff); IsFinitelyBased encodes axiomatization among all finite
+    monoids by a finite set of pseudoidentities; leePseudovariety is defined
+    verbatim by x h x y t y = x h y x t y and x h y t x y = x h y t y x; and
+    hereditary finite basability is proved both in Type 0 and across arbitrary
+    universes Type u.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel, leanchecker, and comparator across all sixteen exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity check against MathOverflow question 183044, independent verification of all witness monoids and normal-form reductions, and programmatic declaration-level alignment check against paper/mathoverflow_183044.tex."
+
+alignment:
+  namespace: "Mathoverflow183044"
+  statements:
+    - source: "Theorem 2.1 (paper/mathoverflow_183044.tex); Higman's subword well-quasi-ordering lemma"
+      lean: "Mathoverflow183044.higman_subwordRel"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that if a preorder r on alpha is well-quasi-ordered, then the generalized subword relation SubwordRel r on List alpha is well-quasi-ordered."
+    - source: "Theorem 2.4 (paper/mathoverflow_183044.tex); Reiterman's theorem for finite monoids"
+      lean: "Mathoverflow183044.reiterman_iff"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that a finite monoid M belongs to a pseudovariety W iff M satisfies every pseudoidentity satisfied by W."
+    - source: "Corollary 3.2 (paper/mathoverflow_183044.tex); principal generator of the period ideal J_per(W)"
+      lean: "Mathoverflow183044.exists_principal_period"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that every pseudovariety W admits a single profinite integer gamma_0 generating its period pseudoidentities x^(omega + gamma) = x^omega."
+    - source: "Corollary 3.2 (paper/mathoverflow_183044.tex); principal generator of the central-shift ideal J_cen(W)"
+      lean: "Mathoverflow183044.exists_principal_central"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that every pseudovariety W admits a single profinite integer gamma_1 generating its central-shift pseudoidentities x^(omega + gamma) h x^omega = x^omega h x^(omega + gamma)."
+    - source: "Propositions 5.1 and 5.2 (paper/mathoverflow_183044.tex); finite pure-omega basis for Type (2_ps) pseudoidentities"
+      lean: "Mathoverflow183044.exists_finite_type2_basis"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that for every pseudovariety W, a finite set B_2 of valid Type (2_omega) codes entails all valid Type (2_ps) pseudoidentities of W over V_fin."
+    - source: "Theorems 5.5 and 5.6 (paper/mathoverflow_183044.tex); finite Type (1_Z) basis with two profinite generators for Type (1_ps)"
+      lean: "Mathoverflow183044.exists_finite_type1_basis"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that for every pseudovariety W, there exist gamma_0, gamma_1 in Z-hat and a finite set B_1 of Type (1_Z) codes entailing all Type (1_ps) pseudoidentities of W."
+    - source: "Lemma 3.3 (paper/mathoverflow_183044.tex); classification of unary implicit operations on finite monoids"
+      lean: "Mathoverflow183044.unary_implicitOp_classification"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that every unary implicit operation on finite monoids corresponds to a unique exponent in ProfiniteExp = N u (omega + Z-hat)."
+    - source: "Theorem 1.2 (paper/mathoverflow_183044.tex); explicit canonical finite pseudoidentity bases for all subpseudovarieties of V_fin"
+      lean: "Mathoverflow183044.explicit_subpseudovariety_basis"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves the explicit commutative (at most 3 pseudoidentities) and non-commutative ({(*), pi(gamma_0), kappa(gamma_1), B_1, B_2}) canonical finite basis decomposition for every W <= V_fin."
+    - source: "Theorem 1.2 (paper/mathoverflow_183044.tex); affirmative resolution of MathOverflow 183044"
+      lean: "Mathoverflow183044.every_subpseudovariety_isFinitelyBased"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that every subpseudovariety W of leePseudovariety is finitely based among all finite monoids."
+    - source: "Theorem 1.2 (paper/mathoverflow_183044.tex); universe-polymorphic hereditary finite basability of V_fin"
+      lean: "Mathoverflow183044.every_subpseudovariety_isFinitelyBased_univ"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that every subpseudovariety of finite monoids in any universe Type u satisfying (*) is defined by a finite set of pseudoidentities."
+    - source: "Theorem 1.3 (paper/mathoverflow_183044.tex); pure omega-hereditary finite basability of V_fin cap Ap"
+      lean: "Mathoverflow183044.aperiodic_subpseudovariety_isPureOmegaFinitelyBased"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that every subpseudovariety of leeAperiodicPseudovariety is finitely based by pure omega-identities in {1, *, (.)^omega}."
+    - source: "Theorem 1.4 (paper/mathoverflow_183044.tex); exact characterization of omega-finitely based subpseudovarieties of V_fin"
+      lean: "Mathoverflow183044.isOmegaFinitelyBased_iff"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that W <= V_fin is finitely based by omega-identities in {1, *, (.)^omega, (.)^(omega-1)} iff both J_per(W) and J_cen(W) are Z-generated."
+    - source: "Theorem 1.5(a) (paper/mathoverflow_183044.tex); unbounded basis variable arity within V_fin cap Ap"
+      lean: "Mathoverflow183044.unbounded_basis_arity"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves via finite Rees factor monoids that for every r >= 1, subpseudovarietySigma r <= V_fin cap Ap is pure-omega-finitely based but cannot be defined within V_fin cap Ap by any set of pseudoidentities of arity at most r."
+    - source: "Theorem 1.5(b) (paper/mathoverflow_183044.tex); strict non-equationality of V_fin cap Ap inside V_fin"
+      lean: "Mathoverflow183044.aperiodic_not_equational_in_lee"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that V_fin cap Ap is pure-omega-finitely based yet cannot be defined within V_fin by any (even infinite) set of ordinary monoid identities."
+    - source: "Theorem 1.5(b) (paper/mathoverflow_183044.tex); strict non-equationality inside V_fin cap Ap"
+      lean: "Mathoverflow183044.subpseudovariety_not_equational_in_aperiodic"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that limitSigmaPseudovariety = V_fin cap Ap cap [[x h x^omega = x^2 h x^omega]] is pure-omega-finitely based yet cannot be defined within V_fin cap Ap by any set of ordinary monoid identities."
+    - source: "Theorem 1.5(c) (paper/mathoverflow_183044.tex); exact subpseudovariety lattice cardinalities"
+      lean: "Mathoverflow183044.subpseudovariety_lattice_cardinalities"
+      module: "Mathoverflow183044"
+      status: "proved"
+      note: "Proves that the subpseudovariety lattice of V_fin has cardinality continuum (2^(aleph_0)) and the subpseudovariety lattice of V_fin cap Ap has cardinality aleph_0."

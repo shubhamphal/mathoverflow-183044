@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow183044.higman_subwordRel",
+    "Mathoverflow183044.reiterman_iff",
+    "Mathoverflow183044.exists_principal_period",
+    "Mathoverflow183044.exists_principal_central",
+    "Mathoverflow183044.exists_finite_type2_basis",
+    "Mathoverflow183044.exists_finite_type1_basis",
+    "Mathoverflow183044.unary_implicitOp_classification",
+    "Mathoverflow183044.explicit_subpseudovariety_basis",
+    "Mathoverflow183044.every_subpseudovariety_isFinitelyBased",
+    "Mathoverflow183044.every_subpseudovariety_isFinitelyBased_univ",
+    "Mathoverflow183044.aperiodic_subpseudovariety_isPureOmegaFinitelyBased",
+    "Mathoverflow183044.isOmegaFinitelyBased_iff",
+    "Mathoverflow183044.unbounded_basis_arity",
+    "Mathoverflow183044.aperiodic_not_equational_in_lee",
+    "Mathoverflow183044.subpseudovariety_not_equational_in_aperiodic",
+    "Mathoverflow183044.subpseudovariety_lattice_cardinalities"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
