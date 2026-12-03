@@ -479,35 +479,35 @@ private instance instDecidableEqFinCarrier (k : ℕ) : DecidableEq (FCr k) := fu
 private instance instFiniteMonoidFinCarrier (k : ℕ) : Finite (Monoid (FCr k)) := by
   refine Finite.of_injective (fun (m : Monoid (FCr k)) =>
       (@One.one (FCr k) m.toOne, fun x y : FCr k => @Mul.mul (FCr k) m.toMul x y)) ?_
-  intro m₁ m₂ h; cases m₁ with
-  | @mk sg₁ o₁ _ _ np₁ z₁ s₁ =>
-    cases sg₁ with
-    | @mk m₁' _ =>
+  intro m₁ m₂ h
+  cases m₁ with
+  | @mk o₁ m₁' _ _ _ np₁ z₁ s₁ =>
+    cases o₁ with
+    | mk one₁ =>
       cases m₁' with
       | mk mul₁ =>
-        cases o₁ with
-        | mk one₁ =>
-          cases m₂ with
-          | @mk sg₂ o₂ _ _ np₂ z₂ s₂ =>
-            cases sg₂ with
-            | @mk m₂' _ =>
-              cases m₂' with
-              | mk mul₂ =>
-                cases o₂ with
-                | mk one₂ =>
-                  have hone : one₁ = one₂ := congrArg Prod.fst h
-                  have hmul : mul₁ = mul₂ := congrArg Prod.snd h; subst hone; subst hmul
-                  have hnpow : np₁ = np₂ := by
-                    cases np₁ with
-                    | mk f₁ =>
-                      cases np₂ with
-                      | mk f₂ =>
-                        congr; funext n x; induction n with
-                        | zero => exact (z₁ x).trans (z₂ x).symm
-                        | succ n ih =>
-                          exact (s₁ n x).trans ((congrArg (fun y => mul₁ y x) ih).trans (s₂ n
-                            x).symm)
-                  subst hnpow; rfl
+        cases m₂ with
+        | @mk o₂ m₂' _ _ _ np₂ z₂ s₂ =>
+          cases o₂ with
+          | mk one₂ =>
+            cases m₂' with
+            | mk mul₂ =>
+              have hone : one₁ = one₂ :=
+                congrArg Prod.fst h
+              have hmul : mul₁ = mul₂ :=
+                congrArg Prod.snd h
+              subst hone
+              subst hmul
+              have hnpow : np₁ = np₂ := by
+                cases np₁ with
+                | mk f₁ =>
+                  cases np₂ with
+                  | mk f₂ =>
+                    congr; funext n x; induction n with
+                    | zero => exact (z₁ x).trans (z₂ x).symm
+                    | succ n ih =>
+                      exact (s₁ n x).trans ((congrArg (fun y => mul₁ y x) ih).trans (s₂ n x).symm)
+              subst hnpow; rfl
 private structure PFM (n : ℕ) : Type where
   size : ℕ
   mon : Monoid (FCr size)
